@@ -1,0 +1,102 @@
+class Atm:
+
+    def __init__(self):
+        self.pin=''
+        self.balance=0
+        self.type_account=''
+        self.Acctype()
+        self.balance_user()
+        self.menu()
+
+    def balance_user(self):  
+        inp_balance = int(input("Enter the balance in the account: "))
+        self.balance = inp_balance
+
+    def user_pin(self):
+        user_input=int(input("Enter the pin: "))
+        if user_input==self.pin:
+            print("pin is correct")
+            pass
+        else: 
+            print("Entered wrong pin,try again")
+            self.menu()
+
+    def __str__(self):
+        print("====ATM====")
+        print('Enter your card to countiue')
+
+    def Acctype(self):
+        print("""Select the type of account you want to use:
+        1. select 1 for Savings Account
+        2. select 2 for Current Account
+        3. select 3 for Current Account""")
+        user_type= int(input("Enter the type of account here: "))
+
+    def create_pin(self):
+        user_pin=int(input("Enter the pin: "))
+        self.pin= user_pin
+        print("Pin created successfully")
+
+    def change_pin(self):
+        ask=int(input("Enter your old pin: "))
+        if ask==self.pin:
+            new_pin=int(input("Enter the new pin: "))
+            new_pin= self.pin
+            print("Pin changed successfully")
+            self.menu()
+        else:
+            print("Entered the wrong password")
+            self.menu()
+    def withdraw_amount(self):
+        withdraw = int(input("Enter the amount you want to withdraw: "))
+        if withdraw > self.balance:
+            print("Insufficient balance.")
+        else:
+            self.balance -= withdraw
+            print("Amount withdraw is successful.")  
+        self.menu()
+
+    def check_balance(self):
+        print(f"The balance in the account: {self.balance}")
+        self.menu()
+
+    def deposit(self):
+        deposit_amount= int(input("Enter the amount to deposit: "))
+        self.balance= self.balance+ deposit_amount
+        print("""Enter the amount in deposit area.
+        1. select 1 if amount added.
+        2. select 2 if amount not added.""")
+        user2=int(input("Enter the selection:"))
+        if user2==1:
+            print("Amount is deposited successfully")
+            self.menu()
+        else:
+            print("amount not entered.")
+            self.menu()
+
+    def menu(self):
+        print("""Select the service you want:
+        1. select 1 for create pin
+        2. select 2 for change pin
+        3. select 3 for withdraw amount
+        4. select 4 for check balance
+        5. select 5 for deposit amount
+        6. select 6 for exit to home""")
+        service= int(input("Enter the service here: "))
+        if service==1:
+            self.create_pin()
+            self.menu()
+        elif service==2:
+            self.user_pin()
+            self.change_pin()
+        elif service==3:
+            self.user_pin()
+            self.withdraw_amount()
+        elif service==4:
+            self.user_pin
+            self.check_balance()
+        elif service==5:
+            self.user_pin()
+            self.deposit()
+        else:
+            exit()
